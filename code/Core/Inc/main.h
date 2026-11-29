@@ -32,10 +32,6 @@ extern "C"
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f1xx_hal.h"
 
-// #define OPEN_LOOP
- #define POSITION_LOOP
-//#define VELOCITY_LOOP
-
   typedef enum Mode
   {
     SIMPLE,
@@ -46,7 +42,7 @@ extern "C"
   extern volatile float usart_data;
   extern volatile float g_velocity;
   extern int16_t g_uq_out;
-	extern float test_velocity;
+  extern float test_velocity;
   /* Exported functions prototypes ---------------------------------------------*/
   void Error_Handler(void);
 
