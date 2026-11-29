@@ -258,37 +258,13 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
       g_elec_angle -= 360.0f;
     while (g_elec_angle < 0.0f)
       g_elec_angle += 360.0f;
-#ifdef OPEN_LOOP
-    FOC_OpenLoop_Update();
-#endif
 
-#ifdef POSITION_LOOP
-    if (current_mode == SIMPLE)
-      FOC_control(g_elec_angle, g_uq_out);
-    else if (current_mode == USART){}
-//      velocity_control(usart_data);
-#endif
-
-#ifdef VELOCITY_LOOP
-    if (current_mode == SIMPLE)
-      FOC_control(g_elec_angle, g_uq_out);
-    else if (current_mode == USART)
-    {
-      // velocity_control(usart_data, v);
-    }
-
-#endif
+    FOC_control(g_elec_angle, g_uq_out);
   }
 
   else if (htim->Instance == TIM2) // PID计算
   {
-#ifdef VELOCITY_LOOP
     g_velocity = get_velocity();
     velocity_control(test_velocity, g_velocity);
-#endif
-
-#ifdef POSITION_LOOP
-    position_control(0.0);
-#endif
   }
 }

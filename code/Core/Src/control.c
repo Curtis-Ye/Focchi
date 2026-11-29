@@ -26,7 +26,7 @@
    若静止时速度读数噪声变大，可在 0.3~0.5 之间折中。 */
 #define VEL_LPF_ALPHA 0.5f
 
-#define VEL_SAMPLE_DT 0.01f
+#define VEL_SAMPLE_DT 0.0002f
 
 /* ============================ 全局量 ============================ */
 /* 都放在这里，方便调试器直接观察 */
@@ -126,7 +126,8 @@ float get_velocity(void)
     delta_angle = d;
 
     float v_raw = d / VEL_SAMPLE_DT; /* 度 / 0.01s = 度/s */
-    vel_filt += VEL_LPF_ALPHA * (v_raw - vel_filt);
+
+    vel_filt = low_pass_filter(0.125, 0.4, v_raw);
     return vel_filt;
 }
 
@@ -140,7 +141,7 @@ void velocity_control_init(void)
        PI 已改为按 100 Hz（测速窗口）计算，积分不再按 2 kHz 累加。 */
     PID_Init(&vel_pid,
              /*Kp*/ 5.0f,
-             /*Ki*/ 0.1f,
+             /*Ki*/ 0.5f,
              /*Kd*/ 0.0f,
              /*max_output*/ VEL_UQ_MAX,
              /*min_output*/ -VEL_UQ_MAX,
