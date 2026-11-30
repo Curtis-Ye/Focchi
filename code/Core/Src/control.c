@@ -8,7 +8,7 @@
 
 /* 速度环调试期限幅：先压到约 10% 满幅，避免反馈噪声把 Uq 顶到满幅翻转、
    让电机啸叫或驱动过流。稳定后再逐步放开；只作用于速度环，不影响位置环。 */
-#define VEL_UQ_MAX 6000.0f
+#define VEL_UQ_MAX 12000.0f
 
 /* 速度函数调用频率，必须和实际调用位置一致（TIM3 中断或主循环节拍）。
    TIM3: 72MHz / (71+1)  = 1000 kHz，见 tim.c 的 MX_TIM3_Init()。
@@ -125,9 +125,9 @@ float get_velocity(void)
     g_last_angle = g_current_angle;
     delta_angle = d;
 
-    float v_raw = d / VEL_SAMPLE_DT; /* 度 / 0.01s = 度/s */
+    float v_raw = d / VEL_SAMPLE_DT; /* 度 / 0.002s = 度/s */
 
-    vel_filt = low_pass_filter(0.125, 0.4, v_raw);
+    vel_filt = low_pass_filter(3, 10, v_raw);
     return vel_filt;
 }
 
@@ -140,12 +140,12 @@ void velocity_control_init(void)
        确认平稳后再按 0.2~0.5 的步长慢慢加 Ki 消稳态误差。
        PI 已改为按 100 Hz（测速窗口）计算，积分不再按 2 kHz 累加。 */
     PID_Init(&vel_pid,
-             /*Kp*/ 5.0f,
-             /*Ki*/ 0.5f,
+             /*Kp*/ 8.0f,
+             /*Ki*/ 0.3f,
              /*Kd*/ 0.0f,
              /*max_output*/ VEL_UQ_MAX,
              /*min_output*/ -VEL_UQ_MAX,
-             /*integral_limit*/ 25000.0f);
+             /*integral_limit*/ 20000.0f);
 }
 
 void velocity_control(float target_velocity, float current_velocity)

@@ -1217,13 +1217,10 @@ void foc_calibrate_phase(void)
         // foc_calculate_dutycycle(angle, CALI_TORQUE, 0, &u, &v, &w);
         FOC_control(0, open_loop_Uq);
         angle -= 0.2f;
-        // update_pwm_dutycycle(u, v, w);
         delayms(20);
     }
 
     /* zero the torque in all directions to release the motor */
-    // foc_calculate_dutycycle(0, 0, 0, &u, &v, &w);
-    // update_pwm_dutycycle(u, v, w);
     FOC_control(0, 0);
     delayms(300);
 
