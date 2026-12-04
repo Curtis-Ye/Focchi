@@ -251,20 +251,24 @@ void USART2_IRQHandler(void)
 /* USER CODE BEGIN 1 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-  if (htim->Instance == TIM3) // FOC计算
+  if (htim->Instance == TIM3) // 8KHz
   {
     g_elec_angle = (g_current_angle - g_machine_angle_offset) * (float)POLE_PAIRS;
     while (g_elec_angle >= 360.0f)
       g_elec_angle -= 360.0f;
     while (g_elec_angle < 0.0f)
       g_elec_angle += 360.0f;
-
     FOC_control(g_elec_angle, g_uq_out);
   }
 
-  else if (htim->Instance == TIM2) // PID计算
+  else if (htim->Instance == TIM2) // 2KHz
   {
-    g_velocity = get_velocity();
-    velocity_control(test_velocity, g_velocity);
+    if(current_mode == VELOCITY)
+    {
+      g_velocity = get_velocity();
+      velocity_control(test_velocity, g_velocity);
+    }
+    else if(current_mode == POSITION)
+      position_control(10.0);
   }
 }
