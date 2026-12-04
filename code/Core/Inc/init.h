@@ -10,6 +10,6 @@
 #include "PID.h"
 #include "control.h"
 
-void peripheral_init(void);
+void Sys_init(void);
 
 #endif
