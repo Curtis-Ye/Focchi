@@ -478,6 +478,16 @@
               <FileType>5</FileType>
               <FilePath>..\Core\Inc\delay.h</FilePath>
             </File>
+            <File>
+              <FileName>filter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\filter.c</FilePath>
+            </File>
+            <File>
+              <FileName>filter.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\filter.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

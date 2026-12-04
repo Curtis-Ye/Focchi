@@ -263,6 +263,12 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
   else if (htim->Instance == TIM2) // 2KHz
   {
-    position_control(10.0);
+    if(current_mode == VELOCITY)
+    {
+      g_velocity = get_velocity();
+      velocity_control(test_velocity, g_velocity);
+    }
+    else if(current_mode == POSITION)
+      position_control(10.0);
   }
 }

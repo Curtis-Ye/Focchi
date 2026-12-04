@@ -4,6 +4,7 @@
 #include "PID.h"
 #include "FOC.h"
 #include "AS5600.h"
+#include "filter.h"
 
 /* 调试用，可直接在调试器里观察
    注意：所有跨文件共享的变量只在这里声明一次，任何 .c 都不要另写 extern，
