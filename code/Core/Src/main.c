@@ -28,7 +28,7 @@ int main(void)
 
   /* 校准放在 PWM 启动之后、TIM2/TIM3 中断启动之前：
      此时只有 TIM1 输出固定矢量，不会有 FOC 中断来覆盖 CCR。 */
- // encoder_zeroing();
+  encoder_zeroing();
 
   HAL_TIM_Base_Start_IT(&htim3); // 启动定时器中断
   HAL_TIM_Base_Start_IT(&htim2);
